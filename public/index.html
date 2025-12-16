@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Tourism Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet CSS for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+</head>
+<body>
+  <header>
+    <h1>Smart Tourism Assistant</h1>
+    <p>Trip Planner • Routes • Weather • Hotels & Food • Expenses</p>
+  </header>
+  
+  <nav class="feature-nav">
+    <button data-target="plan">Trip Planner</button>
+    <button data-target="route">Map & Routes</button>
+    <button data-target="weather">Weather</button>
+    <button data-target="places">Hotels & Food</button>
+    <button data-target="expenses">Expense Tracker</button>
+  </nav>
+
+  <main>
+    <!-- Trip Planner -->
+    <section id="plan" class="card active">
+      <h2>1) Trip Planner (AI)</h2>
+      <div class="grid">
+        <label>Budget
+          <input id="planBudget" type="text" placeholder="e.g., ₹50,000 or $800" />
+        </label>
+        <label>Days
+          <input id="planDays" type="number" min="1" value="3" />
+        </label>
+        <label>Preferred Climate
+          <input id="planClimate" type="text" placeholder="e.g., cool, tropical" />
+        </label>
+        <label>Interest
+          <input id="planInterest" type="text" placeholder="e.g., beaches, adventure, mountains" />
+        </label>
+      </div>
+      <button id="btnPlan">Generate Plan</button>
+      <pre id="planOutput" class="output"></pre>
+    </section>
+
+    <!-- Map & Routes -->
+    <section id="route" class="card">
+      <h2>2) Map & Routes</h2>
+      <div class="grid">
+        <label>Start
+          <input id="routeStart" type="text" placeholder="e.g., Mumbai or 19.0760,72.8777" />
+        </label>
+        <label>Destination
+          <input id="routeEnd" type="text" placeholder="e.g., Goa or 15.2993,74.1240" />
+        </label>
+      </div>
+      <button id="btnRoute">Show Route</button>
+      <div id="map"></div>
+      <div id="routeInfo" class="muted"></div>
+    </section>
+
+    <!-- Weather -->
+    <section id="weather" class="card">
+      <h2>3) Weather Forecast (Current)</h2>
+      <div class="grid">
+        <label>City
+          <input id="weatherCity" type="text" placeholder="e.g., Pune" />
+        </label>
+      </div>
+      <button id="btnWeather">Get Weather</button>
+      <pre id="weatherOutput" class="output"></pre>
+    </section>
+
+    <!-- Hotels & Food -->
+    <!-- Hotels & Food -->
+    <section id="places" class="card">
+        <h2>4) Hotels & Food</h2>
+        <div class="grid">
+        <label>City
+        <input id="placesCity" type="text" placeholder="e.g., Jaipur" />
+        </label>
+     <label>Type
+        <select id="placesType">
+            <option value="">Any</option>
+            <option value="hotel">Hotel</option>
+            <option value="resort">Resort</option>
+            <option value="restaurant">Restaurant</option>
+        </select>
+        </label>
+    </div>
+    <button id="btnPlaces">Search</button>
+
+    <!-- Map Container -->
+    <div id="placesMap" style="height: 400px; margin-top: 15px; border-radius: 8px;"></div>
+
+    <!-- List View -->
+    <div id="placesList" class="list" style="margin-top: 15px;"></div>
+    </section>
+
+    <!-- Leaflet CSS & JS -->
+
+
+    <!-- Expense Tracker -->
+    <section id="expenses" class="card">
+      <h2>5) Expense Tracker</h2>
+      <div class="grid">
+        <label>Title
+          <input id="expTitle" type="text" placeholder="e.g., Train tickets" />
+        </label>
+        <label>Amount
+          <input id="expAmount" type="number" min="0" step="0.01" />
+        </label>
+        <label>Category
+          <input id="expCategory" type="text" placeholder="e.g., Transport" />
+        </label>
+        <label>Date
+          <input id="expDate" type="date" />
+        </label>
+      </div>
+      <button id="btnAddExpense">Add Expense</button>
+      <div id="expensesList"></div>
+      <div id="expenseTotal" class="total"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small> Data © OpenStreetMap, OSRM, OpenWeatherMap, OpenTripMap.</small>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+  </script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

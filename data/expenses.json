@@ -1,0 +1,11 @@
+{
+  "expenses": [
+    {
+      "id": "mekv7zxvkni9gbu7otd",
+      "title": "hotel Taj",
+      "amount": 1000000,
+      "category": "food",
+      "date": "2025-09-08"
+    }
+  ]
+}
